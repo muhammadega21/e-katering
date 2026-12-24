@@ -81,6 +81,8 @@ class CateringSubscriptionController extends Controller
             ->With([
                 'cateringPackage',
                 'cateringPackage.kitchen',
+                'cateringPackage.category',
+                'cateringPackage.city',
                 'cateringTier'
             ])
             ->first();
