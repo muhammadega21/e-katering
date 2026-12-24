@@ -8,18 +8,23 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: {
-    template: "%s | Katerina",
-    default: "Katerina",
-  },
+  title: { template: "%s | Katerina", default: "Katerina" },
   description: "Healthy foods, asian foods, instant foods",
 };
 
-export default function RootLayout({ children, modal }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+  modal,
+}: Readonly<{
+  children: React.ReactNode;
+  modal: React.ReactNode;
+}>) {
   return (
     <html lang="en" className={`${poppins.className} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        {children}
+        <main className="container max-w-sm mx-auto flex flex-col gap-y-5 relative pt-16">
+          {children}
+        </main>
         {modal}
       </body>
     </html>

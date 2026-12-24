@@ -7,7 +7,6 @@ import { ReactNode, useLayoutEffect } from "react";
 
 type RouterBackProps = {
   className?: string;
-  children?: ReactNode;
   onClick?: () => void;
 };
 
@@ -24,7 +23,7 @@ type OpenModalProps = {
 export type TModalRegistered = "tier" | "filter-category";
 export type TModalPostRegistered = "center" | "bottom";
 
-export function RouterBack({ className, children, onClick }: RouterBackProps) {
+export function RouterBack({ className, onClick }: RouterBackProps) {
   const router = useRouter();
   return (
     <span
@@ -33,7 +32,9 @@ export function RouterBack({ className, children, onClick }: RouterBackProps) {
         className ? className : "absolute inset-0 z-10",
       ].join(" ")}
       onClick={() => {
-        onClick && onClick();
+        if (onClick) {
+          onClick();
+        }
         router.back();
       }}
     ></span>
